@@ -70,6 +70,7 @@
               {{ healthchecks_container_network }}
           register: healthchecks_network_deletion_result
           changed_when: healthchecks_container_network in healthchecks_network_deletion_result.stdout
+          failed_when: healthchecks_network_deletion_result.rc != 0 and 'not found' not in healthchecks_network_deletion_result.stderr
 
 - name: Check existence of Healthchecks local data path
   ansible.builtin.stat:
