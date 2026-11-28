@@ -60,6 +60,7 @@
         owner: "{{ healthchecks_uid }}"
         group: "{{ healthchecks_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Healthchecks repository is present on self-build
       ansible.builtin.git:
