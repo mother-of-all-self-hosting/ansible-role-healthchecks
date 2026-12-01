@@ -1,4 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2026 Suguru Hirahara
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -53,13 +54,16 @@
 
     - name: Check Healthchecks files that affect the container
       ansible.builtin.stat:
-        path: "{{ item }}"
+        path: "{{ item.path }}"
         get_checksum: false
       register: healthchecks_container_staleness_file_stat_results
       loop:
-        - "{{ healthchecks_base_path }}/env"
-        - "{{ healthchecks_base_path }}/labels"
-        - "{{ devture_systemd_docker_base_systemd_path }}/{{ healthchecks_identifier }}.service"
+        - { path: "{{ healthchecks_base_path }}/env", when: true }
+        - { path: "{{ healthchecks_base_path }}/labels", when: true }
+        - { path: "{{ healthchecks_base_path }}/local_settings.py", when: true }
+        - { path: "{{ healthchecks_base_path }}/fetchstatus.py", when: healthchecks_path_prefix != '/' }
+        - { path: "{{ devture_systemd_docker_base_systemd_path }}/{{ healthchecks_identifier }}.service", when: true }
+      when: item.when | bool
 
 - name: Determine whether Healthchecks container is stale
   ansible.builtin.set_fact:
@@ -74,6 +78,7 @@
           or
           (
             healthchecks_container_staleness_file_stat_results.results
+            | selectattr('stat', 'defined')
             | selectattr('stat.exists')
             | map(attribute='stat.mtime')
             | map('float')
