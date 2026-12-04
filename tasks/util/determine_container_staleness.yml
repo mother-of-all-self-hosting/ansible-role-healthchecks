@@ -61,7 +61,7 @@
         - { path: "{{ healthchecks_base_path }}/env", when: true }
         - { path: "{{ healthchecks_base_path }}/labels", when: true }
         - { path: "{{ healthchecks_base_path }}/local_settings.py", when: true }
-        - { path: "{{ healthchecks_base_path }}/fetchstatus.py", when: healthchecks_path_prefix != '/' }
+        - { path: "{{ healthchecks_base_path }}/fetchstatus.py", when: "{{ healthchecks_path_prefix != '/' }}" }
         - { path: "{{ devture_systemd_docker_base_systemd_path }}/{{ healthchecks_identifier }}.service", when: true }
       when: item.when | bool
 
