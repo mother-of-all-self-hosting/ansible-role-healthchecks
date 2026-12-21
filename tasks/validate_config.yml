@@ -26,6 +26,8 @@
     - { "old": "healthchecks_database_password", "new": "healthchecks_database_postgres_password" }
     - { "old": "healthchecks_http_header_content_permission_policy", "new": "healthchecks_http_header_permissions_policy" }
     - { "old": "healthchecks_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "healthchecks_http_header_xss_protection", "new": "<removed> (deprecated; use healthchecks_http_header_content_security_policy instead)" }
+    - { "old": "healthchecks_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: (Deprecation) Catch and report removed settings
   ansible.builtin.fail:
