@@ -27,7 +27,6 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       --user={{ healthchecks_uid }}:{{ healthchecks_gid }} \
       --cap-drop=ALL \
       --read-only \
-      --tmpfs /tmp:rw,noexec,nosuid,size=256m \
       --network={{ healthchecks_container_network }} \
       {% if healthchecks_container_http_host_bind_port %}
       -p {{ healthchecks_container_http_host_bind_port }}:{{ healthchecks_container_http_port }} \
@@ -48,6 +47,7 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       {% for volume in healthchecks_container_additional_volumes %}
       --mount type={{ volume.type | default('bind' if '/' in volume.src else 'volume') }},src={{ volume.src }},dst={{ volume.dst }}{{ (',' + volume.options) if volume.options | default('') else '' }} \
       {% endfor %}
+      --tmpfs /tmp:rw,noexec,nosuid,size=256m \
       {% for arg in healthchecks_container_extra_arguments %}
       {{ arg }} \
       {% endfor %}
